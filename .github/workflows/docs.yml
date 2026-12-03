@@ -35,8 +35,9 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
+          # No `cache:` on purpose: persistent self-hosted runner, so the package cache in
+          # $HOME already survives between jobs. A setup-* restore re-downloads it every run.
           python-version: '3.12'
-          cache: 'pip'
 
       - name: Install MkDocs + plugins
         run: |
